@@ -1030,13 +1030,59 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.only(left: 4, bottom: 4),
-                      child: Text(
-                        ' Ubicaciones guardadas ${_ubicacionesGuardadas.length} /5',
-                        style: const TextStyle(
+                      padding: const EdgeInsets.only(left: 4, bottom: 6),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 7,
+                        ),
+                        decoration: BoxDecoration(
                           color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                          shadows: [Shadow(color: Colors.black, blurRadius: 6)],
+                          borderRadius: BorderRadius.circular(12),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: .2),
+                              blurRadius: 8,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.bookmark_outline,
+                              color: AppColors.darkGrey,
+                              size: 17,
+                            ),
+                            const SizedBox(width: 6),
+                            const Text(
+                              'Ubicaciones guardadas',
+                              style: TextStyle(
+                                color: AppColors.darkGrey,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.accent,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                '${_ubicacionesGuardadas.length}/5',
+                                style: const TextStyle(
+                                  color: AppColors.darkGrey,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -1067,17 +1113,33 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
                                     ubicacion,
                                     _ubicacionEntregaActual!,
                                   );
+                              final foregroundColor = isDeliveryLocation
+                                  ? Colors.white
+                                  : AppColors.darkGrey;
                               return Card(
                                 margin: EdgeInsets.zero,
+                                elevation: 5,
+                                shadowColor: Colors.black.withValues(
+                                  alpha: .25,
+                                ),
                                 color: isDeliveryLocation
-                                    ? AppColors.accent
-                                    : Colors.white,
+                                    ? AppColors.darkGrey
+                                    : Colors.white.withValues(alpha: .96),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                  side: BorderSide(
+                                    color: isDeliveryLocation
+                                        ? AppColors.accent
+                                        : Colors.white.withValues(alpha: .8),
+                                    width: isDeliveryLocation ? 2 : 1,
+                                  ),
+                                ),
                                 clipBehavior: Clip.antiAlias,
                                 child: InkWell(
                                   onTap: () =>
                                       _seleccionarUbicacionGuardada(ubicacion),
                                   child: SizedBox(
-                                    width: 250,
+                                    width: 260,
                                     child: Padding(
                                       padding: const EdgeInsets.all(12),
                                       child: Column(
@@ -1086,14 +1148,24 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
                                         children: [
                                           Row(
                                             children: [
-                                              Icon(
-                                                isDeliveryLocation
-                                                    ? Icons.check_circle
-                                                    : Icons.place,
-                                                color: AppColors.darkGrey,
-                                                size: 18,
+                                              Container(
+                                                padding: const EdgeInsets.all(
+                                                  8,
+                                                ),
+                                                decoration: BoxDecoration(
+                                                  color: AppColors.accent,
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
+                                                ),
+                                                child: Icon(
+                                                  isDeliveryLocation
+                                                      ? Icons.check_circle
+                                                      : Icons.place,
+                                                  color: AppColors.darkGrey,
+                                                  size: 19,
+                                                ),
                                               ),
-                                              const SizedBox(width: 6),
+                                              const SizedBox(width: 8),
                                               Expanded(
                                                 child: Text(
                                                   ubicacion.alias?.isNotEmpty ==
@@ -1103,9 +1175,10 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
                                                   maxLines: 1,
                                                   overflow:
                                                       TextOverflow.ellipsis,
-                                                  style: const TextStyle(
+                                                  style: TextStyle(
                                                     fontWeight: FontWeight.bold,
-                                                    color: AppColors.darkGrey,
+                                                    color: foregroundColor,
+                                                    fontSize: 14,
                                                   ),
                                                 ),
                                               ),
@@ -1129,14 +1202,40 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
                                               ),
                                             ],
                                           ),
+                                          if (isDeliveryLocation) ...[
+                                            const SizedBox(height: 7),
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 8,
+                                                    vertical: 4,
+                                                  ),
+                                              decoration: BoxDecoration(
+                                                color: AppColors.accent,
+                                                borderRadius:
+                                                    BorderRadius.circular(7),
+                                              ),
+                                              child: const Text(
+                                                'EN USO',
+                                                style: TextStyle(
+                                                  color: AppColors.darkGrey,
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.bold,
+                                                  letterSpacing: .5,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
                                           const SizedBox(height: 6),
                                           Expanded(
                                             child: SingleChildScrollView(
                                               child: Text(
                                                 ubicacion.direccion,
-                                                style: const TextStyle(
-                                                  color: AppColors.darkGrey,
+                                                style: TextStyle(
+                                                  color: foregroundColor
+                                                      .withValues(alpha: .85),
                                                   fontSize: 12,
+                                                  height: 1.3,
                                                 ),
                                               ),
                                             ),
