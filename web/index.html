@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pronto Delivery</title>
+  
+  <!-- Solicitar permiso de geolocalización -->
+  <meta name="permissions-policy" content="geolocation=(self)">
+  
+  <!-- Google Maps JavaScript API con Places, Geocoding y Marker -->
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDu0AmU8h7LPbrq83pHnXztJrqzvf4wsYg&libraries=places,geocoding,marker&language=es&loading=async"></script>
+  
+  <!-- Meta tags adicionales para PWA (opcional pero recomendado) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Pronto Delivery">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  
+  <!-- Theme color para status bar -->
+  <meta name="theme-color" content="#000000">
+  
+  <!-- Manifest -->
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    /* Ocultar controles nativos de Google Maps en web */
+    .gm-bundled-control,
+    .gmnoprint,
+    .gm-style-mtc,
+    .gm-fullscreen-control,
+    .gm-svpc,
+    .gm-style > div > div > div > div > div > div[style*="position: absolute"][style*="right"] {
+      display: none !important;
+    }
+    
+    /* Estilizar el botón de ubicación para que sea acorde a la app */
+    /* Selectores generales para botones de control del mapa */
+    button[aria-label*="location"],
+    button[aria-label*="ubicación"],
+    button[title*="location"],
+    button[title*="ubicación"],
+    div[role="button"][aria-label*="location"],
+    div[role="button"][aria-label*="ubicación"] {
+      /* Color amarillo dorado de la app (accent) */
+      background-color: #DCFFD500 !important;
+      /* Texto/icono gris oscuro */
+      color: #FF212121 !important;
+      /* Bordes redondeados como en la app */
+      border-radius: 12px !important;
+      /* Sombra como en los botones de la app */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+      /* Espaciado interno */
+      padding: 8px !important;
+      /* Tamaño consistente */
+      width: 50px !important;
+      height: 50px !important;
+      /* Transición suave al hover */
+      transition: all 0.3s ease !important;
+      /* Bordes */
+      border: none !important;
+      /* Cursor pointer */
+      cursor: pointer !important;
+    }
+    
+    /* Hover effect */
+    button[aria-label*="location"]:hover,
+    button[aria-label*="ubicación"]:hover,
+    button[title*="location"]:hover,
+    button[title*="ubicación"]:hover,
+    div[role="button"][aria-label*="location"]:hover,
+    div[role="button"][aria-label*="ubicación"]:hover {
+      opacity: 0.9 !important;
+      transform: scale(1.05) !important;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3) !important;
+    }
+    
+    /* Estilizar el SVG/icono dentro del botón */
+    button[aria-label*="location"] svg,
+    button[aria-label*="ubicación"] svg,
+    button[title*="location"] svg,
+    button[title*="ubicación"] svg {
+      fill: #FF212121 !important;
+      stroke: #FF212121 !important;
+    }
+    
+    /* Mantener visible el logo de Google (obligatorio por TOS) */
+    .gm-style a[href*="google.com/maps"],
+    .gm-style .gmnoscreen {
+      display: block !important;
+    }
+  </style>
+  
+  <script>
+    // Verificar que Google Maps se cargó correctamente
+    window.onload = function() {
+      if (typeof google === 'undefined' || !google.maps) {
+        console.error('❌ Google Maps no se cargó correctamente');
+        alert('Error: Google Maps no pudo cargar. Verifica tu conexión a internet.');
+      } else {
+        console.log('✅ Google Maps cargado correctamente');
+        console.log('✅ Bibliotecas disponibles:', Object.keys(google.maps));
+      }
+    };
+  </script>
+  
+  <script src="flutter_bootstrap.js" async></script>
+  <script src="main.dart.js" type="application/javascript"></script>
+</body>
+</html>

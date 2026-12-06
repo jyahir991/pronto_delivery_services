@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "prontoapp-fe61a",
+    "prontoapp": "prontoapp-fe61a"
+  },
+  "targets": {},
+  "etags": {}
+}

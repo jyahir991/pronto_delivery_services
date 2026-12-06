@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "833574404433",
+    "project_id": "prontoapp-fe61a",
+    "storage_bucket": "prontoapp-fe61a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:833574404433:android:03aaaaa68df8e69a935370",
+        "android_client_info": {
+          "package_name": "com.example.pronto_delivery_services"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDxEpPW3ttchgubBODNvlEr5O9bNHUHcg4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
