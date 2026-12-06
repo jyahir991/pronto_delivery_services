@@ -1023,7 +1023,7 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
             Positioned(
               left: 12,
               right: 12,
-              bottom: 88,
+              bottom: 72,
               child: SizedBox(
                 height: 154,
                 child: Column(
@@ -1051,7 +1051,7 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(
-                              Icons.bookmark_outline,
+                              Icons.bookmark,
                               color: AppColors.darkGrey,
                               size: 17,
                             ),
@@ -1256,60 +1256,62 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
               ),
             ),
 
-          // Botón de mi ubicación
-          Positioned(
-            right: 16,
-            bottom: _ubicacionesGuardadas.isEmpty ? 100 : 250,
-            child: GestureDetector(
-              onTap: () {},
-              child: FloatingActionButton(
-                heroTag: 'my_location',
-                onPressed: _obtenerUbicacionActual,
-                backgroundColor: Colors.white,
-                child: const Icon(Icons.my_location, color: AppColors.darkGrey),
-              ),
-            ),
-          ),
-
-          // Botón confirmar
+          // Acciones de ubicación
           Positioned(
             left: 16,
             right: 16,
             bottom: 16,
-            child: GestureDetector(
-              onTap: () {},
-              child: ElevatedButton.icon(
-                onPressed: _isSavingLocation ? null : _confirmarUbicacion,
-                icon: _isSavingLocation
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: AppColors.darkGrey,
+            child: Container(
+              child: Row(
+                children: [
+                  FloatingActionButton(
+                    heroTag: 'my_location',
+                    onPressed: _obtenerUbicacionActual,
+                    backgroundColor: Colors.white,
+                    child: const Icon(
+                      Icons.my_location,
+                      color: AppColors.darkGrey,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: ElevatedButton.icon(
+                      onPressed: _isSavingLocation ? null : _confirmarUbicacion,
+                      icon: _isSavingLocation
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: AppColors.darkGrey,
+                              ),
+                            )
+                          : const Icon(Icons.add_location_alt, size: 22),
+                      label: Text(
+                        _isSavingLocation
+                            ? 'Guardando...'
+                            : 'Guardar ubicación',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
                         ),
-                      )
-                    : const Icon(Icons.save_outlined),
-                label: Text(
-                  _isSavingLocation ? 'Guardando...' : 'Guardar ubicación',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.accent,
+                        foregroundColor: AppColors.darkGrey,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 18,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        elevation: 6,
+                        shadowColor: AppColors.accent,
+                      ),
+                    ),
                   ),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.accent,
-                  foregroundColor: AppColors.darkGrey,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 18,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  elevation: 6,
-                  shadowColor: AppColors.accent,
-                ),
+                ],
               ),
             ),
           ),
