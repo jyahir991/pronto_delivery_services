@@ -168,6 +168,15 @@ class _CarritoScreenState extends State<CarritoScreen> {
     super.dispose();
   }
 
+  String _formatNumber(num value, {int decimalDigits = 0}) {
+    final parts = value.toStringAsFixed(decimalDigits).split('.');
+    final integerPart = parts.first.replaceAllMapped(
+      RegExp(r'\B(?=(\d{3})+(?!\d))'),
+      (_) => ',',
+    );
+    return parts.length == 1 ? integerPart : '$integerPart.${parts[1]}';
+  }
+
   // Controla actualización respetando stock
   void _updateQuantityById(String itemId, int delta) {
     final index = _items.indexWhere((it) => it.id == itemId);
@@ -192,7 +201,9 @@ class _CarritoScreenState extends State<CarritoScreen> {
     if (delta > 0 && stockOriginal != null && newQuantity > stockOriginal) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Stock insuficiente. Disponible: $stockOriginal'),
+          content: Text(
+            'Stock insuficiente. Disponible: ${_formatNumber(stockOriginal)}',
+          ),
           backgroundColor: Colors.red,
           duration: const Duration(seconds: 2),
         ),
@@ -386,7 +397,7 @@ class _CarritoScreenState extends State<CarritoScreen> {
             duration: const Duration(milliseconds: 300),
             curve: Curves.easeInOut,
             child: Text(
-              '\$${storeTotal.toStringAsFixed(2)}',
+              '\$${_formatNumber(storeTotal, decimalDigits: 2)}',
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w900,
@@ -558,7 +569,7 @@ class _CarritoScreenState extends State<CarritoScreen> {
                     Padding(
                       padding: const EdgeInsets.only(left: 7),
                       child: Text(
-                        '\$${item.price.toStringAsFixed(2)}',
+                        '\$${_formatNumber(item.price, decimalDigits: 2)}',
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -570,7 +581,7 @@ class _CarritoScreenState extends State<CarritoScreen> {
                       padding: const EdgeInsets.only(left: 7, top: 2),
                       child: Text(
                         stockOriginal != null
-                            ? 'Stock: $stockOriginal | Disponibles: ${stockDisponible ?? 0}'
+                            ? 'Stock: ${_formatNumber(stockOriginal)} | Disponibles: ${_formatNumber(stockDisponible ?? 0)}'
                             : 'Sin control de stock',
                         style: TextStyle(
                           fontSize: 12,
@@ -604,7 +615,7 @@ class _CarritoScreenState extends State<CarritoScreen> {
                             duration: const Duration(milliseconds: 300),
                             curve: Curves.easeInOut,
                             child: Text(
-                              '${item.quantity}',
+                              _formatNumber(item.quantity),
                               style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
@@ -633,7 +644,7 @@ class _CarritoScreenState extends State<CarritoScreen> {
                   duration: const Duration(milliseconds: 300),
                   curve: Curves.easeInOut,
                   child: Text(
-                    '\$${item.subtotal.toStringAsFixed(2)}',
+                    '\$${_formatNumber(item.subtotal, decimalDigits: 2)}',
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -806,7 +817,7 @@ class _CarritoScreenState extends State<CarritoScreen> {
                                       ),
                                       curve: Curves.easeInOut,
                                       child: Text(
-                                        '\$ ${total.toStringAsFixed(2)}',
+                                        '\$ ${_formatNumber(total, decimalDigits: 2)}',
                                         style: const TextStyle(
                                           color: AppColors.darkGrey,
                                           fontSize: 24,
