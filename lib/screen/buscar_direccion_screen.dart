@@ -1019,300 +1019,319 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
             ),
           ),
 
-          if (_ubicacionesGuardadas.isNotEmpty)
-            Positioned(
-              left: 12,
-              right: 12,
-              bottom: 72,
-              child: SizedBox(
-                height: 154,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(left: 4, bottom: 6),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 7,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: .2),
-                              blurRadius: 8,
-                              offset: const Offset(0, 3),
+          Positioned(
+            left: 12,
+            right: 12,
+            bottom: 16,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (_ubicacionesGuardadas.isNotEmpty)
+                  SizedBox(
+                    height: 154,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(left: 4, bottom: 6),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 7,
                             ),
-                          ],
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(
-                              Icons.bookmark,
-                              color: AppColors.darkGrey,
-                              size: 17,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(12),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: .2),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 3),
+                                ),
+                              ],
                             ),
-                            const SizedBox(width: 6),
-                            const Text(
-                              'Ubicaciones guardadas',
-                              style: TextStyle(
-                                color: AppColors.darkGrey,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 7,
-                                vertical: 3,
-                              ),
-                              decoration: BoxDecoration(
-                                color: AppColors.accent,
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: Text(
-                                '${_ubicacionesGuardadas.length}/5',
-                                style: const TextStyle(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.bookmark,
                                   color: AppColors.darkGrey,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
+                                  size: 17,
                                 ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: Listener(
-                        behavior: HitTestBehavior.opaque,
-                        onPointerDown: _onSavedLocationsPointerDown,
-                        onPointerMove: _onSavedLocationsPointerMove,
-                        onPointerUp: _onSavedLocationsPointerEnd,
-                        onPointerCancel: _onSavedLocationsPointerEnd,
-                        child: Scrollbar(
-                          controller: _savedLocationsScrollController,
-                          thumbVisibility: _ubicacionesGuardadas.length > 1,
-                          thickness: 3,
-                          radius: const Radius.circular(8),
-                          child: ListView.separated(
-                            controller: _savedLocationsScrollController,
-                            scrollDirection: Axis.horizontal,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: _ubicacionesGuardadas.length,
-                            separatorBuilder: (_, __) =>
-                                const SizedBox(width: 8),
-                            itemBuilder: (context, index) {
-                              final ubicacion = _ubicacionesGuardadas[index];
-                              final isDeliveryLocation =
-                                  _ubicacionEntregaActual != null &&
-                                  _esMismaUbicacion(
-                                    ubicacion,
-                                    _ubicacionEntregaActual!,
-                                  );
-                              final foregroundColor = isDeliveryLocation
-                                  ? Colors.white
-                                  : AppColors.darkGrey;
-                              return Card(
-                                margin: EdgeInsets.zero,
-                                elevation: 5,
-                                shadowColor: Colors.black.withValues(
-                                  alpha: .25,
-                                ),
-                                color: isDeliveryLocation
-                                    ? AppColors.darkGrey
-                                    : Colors.white.withValues(alpha: .96),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(16),
-                                  side: BorderSide(
-                                    color: isDeliveryLocation
-                                        ? AppColors.accent
-                                        : Colors.white.withValues(alpha: .8),
-                                    width: isDeliveryLocation ? 2 : 1,
+                                const SizedBox(width: 6),
+                                const Text(
+                                  'Ubicaciones guardadas',
+                                  style: TextStyle(
+                                    color: AppColors.darkGrey,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                clipBehavior: Clip.antiAlias,
-                                child: InkWell(
-                                  onTap: () =>
-                                      _seleccionarUbicacionGuardada(ubicacion),
-                                  child: SizedBox(
-                                    width: 260,
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(12),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Row(
-                                            children: [
-                                              Container(
-                                                padding: const EdgeInsets.all(
-                                                  8,
-                                                ),
-                                                decoration: BoxDecoration(
-                                                  color: AppColors.accent,
-                                                  borderRadius:
-                                                      BorderRadius.circular(10),
-                                                ),
-                                                child: Icon(
-                                                  isDeliveryLocation
-                                                      ? Icons.check_circle
-                                                      : Icons.place,
-                                                  color: AppColors.darkGrey,
-                                                  size: 19,
-                                                ),
+                                const SizedBox(width: 8),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 7,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.accent,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Text(
+                                    '${_ubicacionesGuardadas.length}/5',
+                                    style: const TextStyle(
+                                      color: AppColors.darkGrey,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Listener(
+                            behavior: HitTestBehavior.opaque,
+                            onPointerDown: _onSavedLocationsPointerDown,
+                            onPointerMove: _onSavedLocationsPointerMove,
+                            onPointerUp: _onSavedLocationsPointerEnd,
+                            onPointerCancel: _onSavedLocationsPointerEnd,
+                            child: Scrollbar(
+                              controller: _savedLocationsScrollController,
+                              thumbVisibility: _ubicacionesGuardadas.length > 1,
+                              thickness: 3,
+                              radius: const Radius.circular(8),
+                              child: ListView.separated(
+                                controller: _savedLocationsScrollController,
+                                scrollDirection: Axis.horizontal,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: _ubicacionesGuardadas.length,
+                                separatorBuilder: (_, __) =>
+                                    const SizedBox(width: 8),
+                                itemBuilder: (context, index) {
+                                  final ubicacion =
+                                      _ubicacionesGuardadas[index];
+                                  final isDeliveryLocation =
+                                      _ubicacionEntregaActual != null &&
+                                      _esMismaUbicacion(
+                                        ubicacion,
+                                        _ubicacionEntregaActual!,
+                                      );
+                                  final foregroundColor = isDeliveryLocation
+                                      ? Colors.white
+                                      : AppColors.darkGrey;
+                                  return Card(
+                                    margin: EdgeInsets.zero,
+                                    elevation: 5,
+                                    shadowColor: Colors.black.withValues(
+                                      alpha: .25,
+                                    ),
+                                    color: isDeliveryLocation
+                                        ? AppColors.darkGrey
+                                        : Colors.white.withValues(alpha: .96),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(16),
+                                      side: BorderSide(
+                                        color: isDeliveryLocation
+                                            ? AppColors.accent
+                                            : Colors.white.withValues(
+                                                alpha: .8,
                                               ),
-                                              const SizedBox(width: 8),
-                                              Expanded(
-                                                child: Text(
-                                                  ubicacion.alias?.isNotEmpty ==
-                                                          true
-                                                      ? ubicacion.alias!
-                                                      : 'Ubicación guardada',
-                                                  maxLines: 1,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  style: TextStyle(
-                                                    fontWeight: FontWeight.bold,
-                                                    color: foregroundColor,
-                                                    fontSize: 14,
+                                        width: isDeliveryLocation ? 2 : 1,
+                                      ),
+                                    ),
+                                    clipBehavior: Clip.antiAlias,
+                                    child: InkWell(
+                                      onTap: () =>
+                                          _seleccionarUbicacionGuardada(
+                                            ubicacion,
+                                          ),
+                                      child: SizedBox(
+                                        width: 260,
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(12),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Row(
+                                                children: [
+                                                  Container(
+                                                    padding:
+                                                        const EdgeInsets.all(8),
+                                                    decoration: BoxDecoration(
+                                                      color: AppColors.accent,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            10,
+                                                          ),
+                                                    ),
+                                                    child: Icon(
+                                                      isDeliveryLocation
+                                                          ? Icons.check_circle
+                                                          : Icons.place,
+                                                      color: AppColors.darkGrey,
+                                                      size: 19,
+                                                    ),
+                                                  ),
+                                                  const SizedBox(width: 8),
+                                                  Expanded(
+                                                    child: Text(
+                                                      ubicacion
+                                                                  .alias
+                                                                  ?.isNotEmpty ==
+                                                              true
+                                                          ? ubicacion.alias!
+                                                          : 'Ubicación guardada',
+                                                      maxLines: 1,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      style: TextStyle(
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: foregroundColor,
+                                                        fontSize: 14,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  IconButton(
+                                                    tooltip:
+                                                        'Eliminar ubicación',
+                                                    onPressed: () =>
+                                                        _eliminarUbicacion(
+                                                          ubicacion,
+                                                        ),
+                                                    padding: EdgeInsets.zero,
+                                                    constraints:
+                                                        const BoxConstraints.tightFor(
+                                                          width: 32,
+                                                          height: 32,
+                                                        ),
+                                                    icon: const Icon(
+                                                      Icons.delete_outline,
+                                                      color: Colors.redAccent,
+                                                      size: 20,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              if (isDeliveryLocation) ...[
+                                                const SizedBox(height: 7),
+                                                Container(
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        horizontal: 8,
+                                                        vertical: 4,
+                                                      ),
+                                                  decoration: BoxDecoration(
+                                                    color: AppColors.accent,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          7,
+                                                        ),
+                                                  ),
+                                                  child: const Text(
+                                                    'EN USO',
+                                                    style: TextStyle(
+                                                      color: AppColors.darkGrey,
+                                                      fontSize: 10,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      letterSpacing: .5,
+                                                    ),
                                                   ),
                                                 ),
-                                              ),
-                                              IconButton(
-                                                tooltip: 'Eliminar ubicación',
-                                                onPressed: () =>
-                                                    _eliminarUbicacion(
-                                                      ubicacion,
+                                              ],
+                                              const SizedBox(height: 6),
+                                              Expanded(
+                                                child: SingleChildScrollView(
+                                                  child: Text(
+                                                    ubicacion.direccion,
+                                                    style: TextStyle(
+                                                      color: foregroundColor
+                                                          .withValues(
+                                                            alpha: .85,
+                                                          ),
+                                                      fontSize: 12,
+                                                      height: 1.3,
                                                     ),
-                                                padding: EdgeInsets.zero,
-                                                constraints:
-                                                    const BoxConstraints.tightFor(
-                                                      width: 32,
-                                                      height: 32,
-                                                    ),
-                                                icon: const Icon(
-                                                  Icons.delete_outline,
-                                                  color: Colors.redAccent,
-                                                  size: 20,
+                                                  ),
                                                 ),
                                               ),
                                             ],
                                           ),
-                                          if (isDeliveryLocation) ...[
-                                            const SizedBox(height: 7),
-                                            Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                    horizontal: 8,
-                                                    vertical: 4,
-                                                  ),
-                                              decoration: BoxDecoration(
-                                                color: AppColors.accent,
-                                                borderRadius:
-                                                    BorderRadius.circular(7),
-                                              ),
-                                              child: const Text(
-                                                'EN USO',
-                                                style: TextStyle(
-                                                  color: AppColors.darkGrey,
-                                                  fontSize: 10,
-                                                  fontWeight: FontWeight.bold,
-                                                  letterSpacing: .5,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                          const SizedBox(height: 6),
-                                          Expanded(
-                                            child: SingleChildScrollView(
-                                              child: Text(
-                                                ubicacion.direccion,
-                                                style: TextStyle(
-                                                  color: foregroundColor
-                                                      .withValues(alpha: .85),
-                                                  fontSize: 12,
-                                                  height: 1.3,
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                ),
-                              );
-                            },
+                                  );
+                                },
+                              ),
+                            ),
                           ),
                         ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
-          // Acciones de ubicación
-          Positioned(
-            left: 16,
-            right: 16,
-            bottom: 16,
-            child: Container(
-              child: Row(
-                children: [
-                  FloatingActionButton(
-                    heroTag: 'my_location',
-                    onPressed: _obtenerUbicacionActual,
-                    backgroundColor: Colors.white,
-                    child: const Icon(
-                      Icons.my_location,
-                      color: AppColors.darkGrey,
+                      ],
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: ElevatedButton.icon(
-                      onPressed: _isSavingLocation ? null : _confirmarUbicacion,
-                      icon: _isSavingLocation
-                          ? const SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: AppColors.darkGrey,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Container(
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: ElevatedButton.icon(
+                            onPressed: _isSavingLocation
+                                ? null
+                                : _confirmarUbicacion,
+                            icon: _isSavingLocation
+                                ? const SizedBox(
+                                    width: 18,
+                                    height: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: AppColors.darkGrey,
+                                    ),
+                                  )
+                                : const Icon(Icons.add_location_alt, size: 22),
+                            label: Text(
+                              _isSavingLocation
+                                  ? 'Guardando...'
+                                  : 'Guardar ubicación',
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
                               ),
-                            )
-                          : const Icon(Icons.add_location_alt, size: 22),
-                      label: Text(
-                        _isSavingLocation
-                            ? 'Guardando...'
-                            : 'Guardar ubicación',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.accent,
+                              foregroundColor: AppColors.darkGrey,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 18,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              elevation: 6,
+                              shadowColor: AppColors.accent,
+                            ),
+                          ),
                         ),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.accent,
-                        foregroundColor: AppColors.darkGrey,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 18,
+                        const SizedBox(width: 12),
+                        FloatingActionButton(
+                          heroTag: 'my_location',
+                          onPressed: _obtenerUbicacionActual,
+                          backgroundColor: Colors.white,
+                          child: const Icon(
+                            Icons.my_location,
+                            color: AppColors.darkGrey,
+                          ),
                         ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        elevation: 6,
-                        shadowColor: AppColors.accent,
-                      ),
+                      ],
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],
