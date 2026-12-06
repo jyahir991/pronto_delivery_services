@@ -163,6 +163,7 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
   // Nueva variable para trackear la posición del centro del mapa
   LatLng? _currentMapCenter;
   Ubicacion? _ubicacionActual;
+  Ubicacion? _ubicacionEntregaActual;
 
   bool _isLoadingLocation = true;
   bool _disposed = false;
@@ -170,6 +171,7 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
   @override
   void initState() {
     super.initState();
+    _ubicacionEntregaActual = widget.ubicacionInicial;
     _inicializarUbicacion();
     _cargarUbicacionesGuardadas();
   }
@@ -203,9 +205,18 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
         );
       }
 
+      final savedDeliveryLocation = data?['ubicacionEntrega'];
+      final deliveryLocation = savedDeliveryLocation is Map
+          ? Ubicacion.fromJson(Map<String, dynamic>.from(savedDeliveryLocation))
+          : widget.ubicacionInicial;
+
       if (mounted) {
         setState(() {
-          _ubicacionesGuardadas = locations;
+          _ubicacionEntregaActual = deliveryLocation;
+          _ubicacionesGuardadas = _ordenarUbicacionesGuardadas(
+            locations,
+            deliveryLocation,
+          );
         });
       }
     } catch (error) {
@@ -363,6 +374,24 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
       first,
       LatLng(second.latitud, second.longitud),
     );
+  }
+
+  List<Ubicacion> _ordenarUbicacionesGuardadas(
+    List<Ubicacion> ubicaciones,
+    Ubicacion? ubicacionActiva,
+  ) {
+    final orderedLocations = List<Ubicacion>.of(ubicaciones);
+    if (ubicacionActiva == null) return orderedLocations;
+
+    final activeIndex = orderedLocations.indexWhere(
+      (ubicacion) => _esMismaUbicacion(ubicacion, ubicacionActiva),
+    );
+    if (activeIndex > 0) {
+      final activeLocation = orderedLocations.removeAt(activeIndex);
+      orderedLocations.insert(0, activeLocation);
+    }
+
+    return orderedLocations;
   }
 
   Future<bool> _confirmarEliminacionUbicacion(Ubicacion ubicacion) async {
@@ -670,11 +699,17 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
           (saved) => _esMismaUbicacion(saved, ubicacionConAlias),
         );
         setState(() {
+          final updatedLocations = List<Ubicacion>.of(_ubicacionesGuardadas);
           if (existingIndex >= 0) {
-            _ubicacionesGuardadas[existingIndex] = ubicacionConAlias;
+            updatedLocations[existingIndex] = ubicacionConAlias;
           } else {
-            _ubicacionesGuardadas.add(ubicacionConAlias);
+            updatedLocations.add(ubicacionConAlias);
           }
+          _ubicacionEntregaActual = ubicacionConAlias;
+          _ubicacionesGuardadas = _ordenarUbicacionesGuardadas(
+            updatedLocations,
+            ubicacionConAlias,
+          );
           _ubicacionActual = ubicacionConAlias;
         });
         widget.onDeliveryLocationChanged?.call(ubicacionConAlias);
@@ -1026,9 +1061,17 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
                                 const SizedBox(width: 8),
                             itemBuilder: (context, index) {
                               final ubicacion = _ubicacionesGuardadas[index];
+                              final isDeliveryLocation =
+                                  _ubicacionEntregaActual != null &&
+                                  _esMismaUbicacion(
+                                    ubicacion,
+                                    _ubicacionEntregaActual!,
+                                  );
                               return Card(
                                 margin: EdgeInsets.zero,
-                                color: Colors.white,
+                                color: isDeliveryLocation
+                                    ? AppColors.accent
+                                    : Colors.white,
                                 clipBehavior: Clip.antiAlias,
                                 child: InkWell(
                                   onTap: () =>
@@ -1043,8 +1086,10 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
                                         children: [
                                           Row(
                                             children: [
-                                              const Icon(
-                                                Icons.place,
+                                              Icon(
+                                                isDeliveryLocation
+                                                    ? Icons.check_circle
+                                                    : Icons.place,
                                                 color: AppColors.darkGrey,
                                                 size: 18,
                                               ),
