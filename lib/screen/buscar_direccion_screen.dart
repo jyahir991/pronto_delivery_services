@@ -1318,13 +1318,26 @@ class _BuscarDireccionScreenState extends State<BuscarDireccionScreen> {
                           ),
                         ),
                         const SizedBox(width: 12),
-                        FloatingActionButton(
-                          heroTag: 'my_location',
-                          onPressed: _obtenerUbicacionActual,
-                          backgroundColor: Colors.white,
-                          child: const Icon(
-                            Icons.my_location,
-                            color: AppColors.darkGrey,
+                        Theme(
+                          data: Theme.of(context).copyWith(
+                            floatingActionButtonTheme: Theme.of(context)
+                                .floatingActionButtonTheme
+                                .copyWith(
+                                  sizeConstraints:
+                                      const BoxConstraints.tightFor(
+                                        width: 50,
+                                        height: 50,
+                                      ),
+                                ),
+                          ),
+                          child: FloatingActionButton(
+                            heroTag: 'my_location',
+                            onPressed: _obtenerUbicacionActual,
+                            backgroundColor: Colors.white,
+                            child: const Icon(
+                              Icons.my_location,
+                              color: AppColors.darkGrey,
+                            ),
                           ),
                         ),
                       ],
